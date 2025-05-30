@@ -1,0 +1,114 @@
+<html>
+	<head>
+		<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+		<meta name="robots" content="noindex, nofollow">
+		<meta name="googlebot" content="noindex, nofollow">
+		<style type="text/css">
+			.cell {float: left;}
+			.container {border: 1px solid #000;}
+			button {margin-left: 0;}
+		</style>
+		<title>Random squares</title>
+	</head>
+<body>
+	<script type="text/javascript">
+		function run() {
+				var o = document.getElementById("randomBlock");
+				if (o) {
+					o.parentNode.removeChild(o);
+				}
+				var cuttingObject = {
+										"coil_detail" : {"coil_id" : "A" , "grade" : "A" , "product_family" : "A" , "thickness" : 0.15 , "width" : 2380 , "length" : 65000 , "weight" :  3364.725},
+										"cutting_seq" : [
+															{"order_id" : "O1" , "order_item" :"10" , "width" : 800 , "part_width" : 105 , "length" : 5000 , "weight" : 87 , "part_length" : 5000 , "part_index" : 0 },
+															{"order_id" : "O2" , "order_item" :"10" , "width" : 1500 , "part_width" : 853 , "length" : 5000 , "weight" : 163 , "part_length" : 5000 , "part_index" : 0 },
+															{"order_id" : "-1" , "order_item" :"-1" , "width" : 80 , "part_width" : 2258 , "length" : 5000 , "weight" : 8.825 , "part_length" : 5000 , "part_index" : 0 },
+															
+															{"order_id" : "O1" , "order_item" :"10" , "width" : 800 , "part_width" : 58 , "length" : 5000 , "weight" : 87 , "part_length" : 25400 , "part_index" : 1 },
+															{"order_id" : "O2" , "order_item" :"10" , "width" : 1500 , "part_width" : 845 , "length" : 5000 , "weight" : 163 , "part_length" : 25400 , "part_index" : 1 },
+															{"order_id" : "-1" , "order_item" :"-1" , "width" : 80 , "part_width" : 2250 , "length" : 5000 , "weight" : 8.825 , "part_length" : 25400 , "part_index" : 1 },
+															
+															{"order_id" : "O2" , "order_item" :"10" , "width" : 1100 , "part_width" : 90 , "length" : 5000 , "weight" : 163 , "part_length" : 30500 , "part_index" : 2 },
+															{"order_id" : "O2" , "order_item" :"10" , "width" : 1100 , "part_width" : 1195 , "length" : 5000 , "weight" : 163 , "part_length" : 30500 , "part_index" : 2 },
+															{"order_id" : "-1" , "order_item" :"-1" , "width" : 180 , "part_width" : 2300 , "length" : 5000 , "weight" : 163 , "part_length" : 30500 , "part_index" : 2 }															
+														]
+									};
+				
+				var fullCoil = document.createElement("div");
+				fullCoil.id = "randomBlock";
+				fullCoil.className = "container";
+				fullCoil.style.width = (cuttingObject.coil_detail.length)/100 + "px";
+				fullCoil.style.height = ((cuttingObject.coil_detail.width)/10) + "px";
+				fullCoil.style.backgroundColor = "rgb(100,100,100)";
+				document.body.appendChild(fullCoil);
+				
+				for(var part_index = 0 ; part_index< cuttingObject.cutting_seq.length ;  part_index ++){
+					if(cuttingObject.cutting_seq[part_index].order_id == "-1"){
+						var trim = document.createElement("div");
+						trim.style.width =  (cuttingObject.cutting_seq[part_index].length)/100+ "px";
+						trim.style.height = ((cuttingObject.cutting_seq[part_index].width )/10)/2 + "px";
+						trim.style.backgroundColor = "rgb(100,0,0)";
+						trim.style.position = "absolute";
+						trim.style.left= ((((cuttingObject.cutting_seq[part_index].part_length)/100) - ((cuttingObject.cutting_seq[part_index].length )/100)))+ 8  +"px";
+						trim.style.top=  ((cuttingObject.cutting_seq[part_index].part_width )/10) - 8 +"px";
+						document.body.appendChild(trim);
+						
+						var trim1 = document.createElement("div");
+						trim1.style.width =  (cuttingObject.cutting_seq[part_index].length)/100+ "px";
+						trim1.style.height = ((cuttingObject.cutting_seq[part_index].width )/10)/2 + "px";
+						trim1.style.backgroundColor = "rgb(100,0,0)";
+						trim1.style.position = "absolute";
+						trim1.style.left= ((((cuttingObject.cutting_seq[part_index].part_length )/100) - ((cuttingObject.cutting_seq[part_index].length )/100)))+ 8  +"px";
+						trim1.style.top=  ((cuttingObject.cutting_seq[part_index].part_width )/10) - 8 +"px";
+						document.body.appendChild(trim1);
+					}else{
+						var partCoil = document.createElement("div");
+						partCoil.style.width =  (cuttingObject.cutting_seq[part_index].length)/100+ "px";
+						partCoil.style.height = (cuttingObject.cutting_seq[part_index].width )/10 + "px";
+						partCoil.style.backgroundColor = "rgb(255,255,255)";
+						partCoil.style.position = "absolute";
+						partCoil.style.left= ((((cuttingObject.cutting_seq[part_index].part_length )/100) - ((cuttingObject.cutting_seq[part_index].length )/100)))+ 8  +"px";
+						partCoil.style.top= ((cuttingObject.cutting_seq[part_index].part_width )/10) +"px";
+						document.body.appendChild(partCoil);
+					}
+					
+				}
+				
+				
+				/*var trim = document.createElement("div");
+				trim.id = "trim";
+				trim.className = "container";
+				trim.style.width = 650.00 + "px";
+				trim.style.height = 8.00 + "px";
+				trim.style.backgroundColor = "rgb(100,0,0)";
+				document.body.appendChild(trim);*/
+				
+				
+				
+				 /*for (var i = 1; i <= 400; i+=50) {
+					var shearCut = document.createElement("div");
+					shearCut.id = "shearCut";
+					shearCut.className = "container";
+					shearCut.style.width = 1 + "px";
+					shearCut.style.height = 268.0 + "px";
+					shearCut.style.backgroundColor = "rgb(255,255,255)";
+					shearCut.style.position = "absolute";
+					shearCut.style.left= 50 + i +"px";
+					shearCut.style.top= "8px";
+					document.body.appendChild(shearCut);
+				}*/
+				
+				/*var trim = document.createElement("div");
+				trim.id = "trim";
+				trim.className = "container";
+				trim.style.width = 650.00 + "px";
+				trim.style.height = 8.00 + "px";
+				trim.style.backgroundColor = "rgb(100,0,0)";
+				document.body.appendChild(trim);*/
+			}
+
+		window.onload = run;
+	</script>
+	<div id="randomBlock" class="container" style="width: 650px; height: 248px;"></div>
+</body>
+</html>
